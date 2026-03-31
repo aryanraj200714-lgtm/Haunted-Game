@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Haunted Mahal PRO</title><link rel="manifest" href="manifest.json">
+  <style>
+    body {
+      text-align: center;
+      font-family: Arial;
+      background: black;
+      color: white;
+    }
+    button {
+      padding: 10px 20px;
+      margin: 10px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    img {
+      width: 250px;
+      margin-top: 20px;
+      border-radius: 10px;
+    }
+    #meter {
+      margin-top: 10px;
+      font-size: 18px;
+      color: lightgreen;
+    }
+  </style>
+</head>
+<body>
+
+<h1>👻 Haunted Mahal PRO</h1>
+
+<img id="scene" src="https://upload.wikimedia.org/wikipedia/commons/0/0b/Haunted_house.jpg">
+
+<p id="story">
+Tum ek haunted mahal me phas gaye ho... ek sundar bhootni saamne aati hai 😈
+</p>
+
+<div id="meter">❤️ Trust Level: 0</div>
+
+<div id="choices">
+  <button onclick="stay()">Rukkar baat karo</button>
+  <button onclick="escape()">Bhagne ki koshish karo</button>
+</div>
+
+<audio id="sound" src="https://www.soundjay.com/horror/horror-sound-01.mp3"></audio>
+
+<script>
+let trust = 0;
+let day = 1;
+
+function playSound() {
+  document.getElementById("sound").play();
+}
+
+function stay() {
+  trust += 2;
+  updateMeter();
+
+  document.getElementById("story").innerText =
+  "Tumne rukkar baat ki... bhootni thodi khush hui 👻";
+
+  playSound();
+
+  document.getElementById("choices").innerHTML =
+  '<button onclick="help()">Uski madad karo</button>' +
+  '<button onclick="escape()">Chupke bhago</button>';
+}
+
+function help() {
+  trust += 3;
+  updateMeter();
+
+  document.getElementById("story").innerText =
+  "Tumne uska raaz solve karne me help ki 🧩";
+
+  checkEnding();
+}
+
+function escape() {
+  document.getElementById("story").innerText =
+  "Day " + day + ": Tum mahal me bhagne ki koshish kar rahe ho 😨";
+
+  playSound();
+
+  day++;
+
+  if(day > 3){
+    checkEnding();
+  }
+}
+
+function updateMeter() {
+  document.getElementById("meter").innerText =
+  "❤️ Trust Level: " + trust;
+}
+
+function checkEnding() {
+  if (trust >= 5) {
+    document.getElementById("story").innerText =
+    "💖 Ending: Tumne bhootni ka trust jeet liya! Wo free ho gayi 👻✨";
+  } else {
+    document.getElementById("story").innerText =
+    "🏃 Ending: Tum mushkil se mahal se bachkar nikal gaye!";
+  }
+  document.getElementById("choices").innerHTML = "";
+}
+</script>
+
+</body>
+</html>
